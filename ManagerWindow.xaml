@@ -1,0 +1,44 @@
+﻿<Window x:Class="up_23_1_.ManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:up_23_1_"
+        mc:Ignorable="d"
+        Background="MediumPurple"
+        WindowStartupLocation="CenterScreen"
+        Title="ManagerWindow" Height="450" Width="905" ResizeMode="NoResize">
+    <Grid>
+        <StackPanel Orientation="Vertical" Margin="0,227,671,10">
+            <Button x:Name="AddButton" Content="Добавить заявку" Click="AddButton_Click" Background="White" Margin="10" Height="40" Width="140"/>
+            <Button x:Name="SaveButton" Content="Сохранить" Click="SaveButton_Click" Background="White" Margin="10" Height="40" Width="140"/>
+            <Button x:Name="BackButton" Content="Назад" Click="BackButton_Click" Background="White" Margin="0 10 90 10" Height="40" Width="85"/>
+            <Button x:Name="ExitButton" Content="Выйти" Click="ExitButton_Click" Background="White" Margin="100 -50 0 10" Height="40" Width="85"/>
+        </StackPanel>
+        <DataGrid x:Name="ManagerDataGrid" AutoGenerateColumns="False" Background="White" Margin="239,10,10,54">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Номер ПК" Binding="{Binding Number}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Время" Binding="{Binding Time}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Зона" Binding="{Binding Area}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Тариф" Binding="{Binding Tariff}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Описание тарифа" Binding="{Binding Description}" IsReadOnly="False"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding Client}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" IsReadOnly="False"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="239,380,0,10" Width="225">
+            <TextBlock Text="Количество записей: " VerticalAlignment="Center" Margin="5"/>
+            <TextBlock Text="{Binding CompletedRecords}" VerticalAlignment="Center" Margin="5"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Vertical" Margin="0,10,700,207">
+            <TextBlock Text="Учет записей компьютерного клуба" Margin="5" FontSize="11" Width="227" FontWeight="Bold" Height="24"/>
+            <TextBlock Text="Среднее время записи:" Margin="5"/>
+            <TextBlock Text="{Binding AverageRecordTime}" Margin="5" Width="221"/>
+
+            <TextBlock Text="Статистика по тарифам:" Margin="5"/>
+            <ListBox ItemsSource="{Binding TariffsStatistics}" Margin="5" Height="95"/>
+        </StackPanel>
+    </Grid>
+</Window>

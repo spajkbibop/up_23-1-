@@ -1,0 +1,34 @@
+﻿<Window x:Class="up_23_1_.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Background="MediumPurple"
+        WindowStartupLocation="CenterScreen"
+        Title="Заявки" Height="520" Width="935" ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="5,0,680,1038">
+            <Button x:Name="SearchButton" Content="Открыть окно поиска" Click="SearchButton_Click" Background="WhiteSmoke" Margin="10" Height="30" Width="160" FontSize="14"/>
+        </StackPanel>
+        <StackPanel Orientation="Vertical" Margin="0,70,675,607">
+            <Button x:Name="AddButton" Content="Добавить заявку" Click="AddButton_Click" Background="White" Margin="0 30 0 0" Height="60" Width="200" FontSize="24"/>
+            <Button x:Name="SaveButton" Content="Сохранить" Click="SaveButton_Click" Background="White" Margin="0 30 0 0" Height="60" Width="200" FontSize="24"/>
+            <Button x:Name="DeleteButton" Content="Удалить" Click="DeleteButton_Click" Background="White" Margin="0 30 0 0" Height="60" Width="200" FontSize="24"/>
+            <Button x:Name="BackButton" Content="Назад" Click="BackButton_Click" Background="White" Margin="0 80 120 10" Height="50" Width="100" FontSize="24"/>
+            <Button x:Name="ExitButton" Content="Выйти" Click="ExitButton_Click" Background="White" Margin="100 -60 -50 10" Height="50" Width="100" FontSize="24"/>
+        </StackPanel>
+        <DataGrid x:Name="DataGrid" AutoGenerateColumns="False" Background="White" Margin="269,10,10,618" >
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Номер ПК" Binding="{Binding Number}"/>
+                <DataGridTextColumn Header="Время" Binding="{Binding Time}"/>
+                <DataGridTextColumn Header="Зона" Binding="{Binding Area}"/>
+                <DataGridTextColumn Header="Тариф" Binding="{Binding Tariff}"/>
+                <DataGridTextColumn Header="Описание тарифа" Binding="{Binding Description}"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding Client}"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
